@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUKIN - Mi Perfil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/perfil.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>KUKIN</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="select-menu.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="recipes.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                <span>Recetas</span>
+            </a>
+            <a href="perfil.html" class="nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span>Mi Perfil</span>
+            </a>
+            <a href="ajustes.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                <span>Ajustes</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logout-btn" class="logout-btn">Cerrar Sesión</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="content-header">
+            <div>
+                <h1>Mi Perfil</h1>
+                <p>Resumen de tu cuenta, plan activo y alimentos guardados en tu nevera</p>
+            </div>
+            <div class="header-actions">
+                <a href="onboarding-nevera.html" class="btn-secondary">Editar nevera</a>
+                <a href="ajustes.html" class="btn-primary">Ir a ajustes</a>
+            </div>
+        </header>
+
+        <section class="profile-hero-card">
+            <div class="avatar-circle" id="profile-avatar">K</div>
+            <div class="profile-main-info">
+                <div class="title-row">
+                    <h2 id="profile-name">Chef de KUKIN</h2>
+                    <span id="profile-plan-badge" class="plan-badge free">Plan Free</span>
+                </div>
+                <p id="profile-email">usuario@kukin.app</p>
+            </div>
+            <div class="profile-stats">
+                <div class="stat-box">
+                    <strong id="fridge-count">0</strong>
+                    <span>Alimentos en nevera</span>
+                </div>
+                <div class="stat-box">
+                    <strong id="active-tier-label">Free</strong>
+                    <span>Nivel actual</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="profile-grid">
+            <section class="profile-card">
+                <div class="card-header">
+                    <h3>Tu nevera actual</h3>
+                    <a href="onboarding-nevera.html" class="card-link">Gestionar ingredientes</a>
+                </div>
+                <div id="fridge-tags-container" class="fridge-tags"></div>
+            </section>
+
+            <section class="profile-card">
+                <div class="card-header">
+                    <h3>Suscripción y cuenta</h3>
+                    <span>KUKIN Freemium</span>
+                </div>
+                <p class="card-description">
+                    Consulta tu plan activo (Free, Iron, Gold o Diamond), revisa tus preferencias de cuenta o selecciona el momento del día para cocinar.
+                </p>
+                <div class="quick-actions">
+                    <a href="select-menu.html" class="quick-btn">Elegir tipo de comida</a>
+                    <a href="onboarding-nevera.html" class="quick-btn">Revisar nevera inicial</a>
+                    <a href="ajustes.html" class="quick-btn">Configurar ajustes</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/supabase.js"></script>
+    <script>
+        (async function initProfile() {
+            const nameEl = document.getElementById('profile-name');
+            const emailEl = document.getElementById('profile-email');
+            const avatarEl = document.getElementById('profile-avatar');
+            const planBadgeEl = document.getElementById('profile-plan-badge');
+            const activeTierEl = document.getElementById('active-tier-label');
+            const fridgeCountEl = document.getElementById('fridge-count');
+            const fridgeTagsEl = document.getElementById('fridge-tags-container');
+
+            const savedPlan = (localStorage.getItem('kukin_plan') || 'free').toLowerCase();
+            const planFormatted = savedPlan.charAt(0).toUpperCase() + savedPlan.slice(1);
+            planBadgeEl.textContent = `Plan ${planFormatted}`;
+            planBadgeEl.className = `plan-badge ${savedPlan}`;
+            activeTierEl.textContent = planFormatted;
+
+            let displayName = localStorage.getItem('kukin_username') || 'Chef de KUKIN';
+            let displayEmail = 'usuario@kukin.app';
+
+            try {
+                if (window.supabaseClient) {
+                    const { data: { user } } = await window.supabaseClient.auth.getUser();
+                    if (user) {
+                        displayEmail = user.email || displayEmail;
+                        displayName = user.user_metadata?.username || user.user_metadata?.full_name || displayName;
+                    }
+                }
+            } catch (_) {
+            }
+
+            nameEl.textContent = displayName;
+            emailEl.textContent = displayEmail;
+            avatarEl.textContent = displayName.trim().charAt(0).toUpperCase() || 'K';
+
+            const fridgeItems = JSON.parse(localStorage.getItem('kukin_fridge_items') || '[]');
+            fridgeCountEl.textContent = fridgeItems.length;
+
+            fridgeTagsEl.innerHTML = '';
+            if (fridgeItems.length === 0) {
+                fridgeTagsEl.innerHTML = '<p class="empty-fridge">Aún no tienes ingredientes guardados. Pulsa en "Editar nevera" para añadir los que tienes en casa.</p>';
+            } else {
+                fridgeItems.forEach((slug) => {
+                    const chip = document.createElement('span');
+                    chip.className = 'fridge-chip';
+                    chip.textContent = slug.replace(/-/g, ' ');
+                    fridgeTagsEl.appendChild(chip);
+                });
+            }
+
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', async () => {
+                    if (window.supabaseClient) {
+                        await window.supabaseClient.auth.signOut();
+                    }
+                    window.location.href = '../index.html';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

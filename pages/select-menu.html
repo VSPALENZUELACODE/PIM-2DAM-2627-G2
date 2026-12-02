@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUKIN - Selección de Comida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/select-menu.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>KUKIN</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="select-menu.html" class="nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="recipes.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                <span>Recetas</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span>Mi Perfil</span>
+            </a>
+            <a href="ajustes.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                <span>Ajustes</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logout-btn" class="logout-btn">Cerrar Sesión</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="content-header">
+            <h1>Selección de Comida</h1>
+            <p>Elige el momento del día y descubre recetas con lo que tienes en casa</p>
+        </header>
+
+        <div class="cards-grid">
+            <div class="meal-card" onclick="selectMeal('desayuno')">
+                <div class="card-image-wrapper">
+                    <img src="../assets/img/select-desayuno.png" alt="Desayuno">
+                </div>
+                <div class="card-info">
+                    <div class="card-badge desayuno">Desayuno</div>
+                    <h3>Energía para tu día</h3>
+                    <p>Tostadas, café y opciones matutinas</p>
+                </div>
+            </div>
+
+            <div class="meal-card" onclick="selectMeal('comida')">
+                <div class="card-image-wrapper">
+                    <img src="../assets/img/select-comida.png" alt="Comida">
+                </div>
+                <div class="card-info">
+                    <div class="card-badge comida">Comida</div>
+                    <h3>Plato principal</h3>
+                    <p>Pasta casera, guisos y platos completos</p>
+                </div>
+            </div>
+
+            <div class="meal-card" onclick="selectMeal('snack')">
+                <div class="card-image-wrapper">
+                    <img src="../assets/img/select-snack.png" alt="Snack">
+                </div>
+                <div class="card-info">
+                    <div class="card-badge snack">Snack</div>
+                    <h3>Pequeños bocados</h3>
+                    <p>Frutos secos, fruta y energía rápida</p>
+                </div>
+            </div>
+
+            <div class="meal-card" onclick="selectMeal('cena')">
+                <div class="card-image-wrapper">
+                    <img src="../assets/img/select-cena.png" alt="Cena">
+                </div>
+                <div class="card-info">
+                    <div class="card-badge cena">Cena</div>
+                    <h3>Ligero y saludable</h3>
+                    <p>Ensaladas frescas y bocados suaves</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/supabase.js"></script>
+    <script>
+        function selectMeal(type) {
+            const directToRecipes = localStorage.getItem('kukin_direct_recipes') !== 'false';
+            if (directToRecipes) {
+                window.location.href = `recipes.html?meal=${type}`;
+            } else {
+                window.location.href = `onboarding-nevera.html?meal=${type}`;
+            }
+        }
+
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async () => {
+                if (window.supabaseClient) {
+                    await window.supabaseClient.auth.signOut();
+                }
+                window.location.href = '../index.html';
+            });
+        }
+    </script>
+</body>
+</html>
